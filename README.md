@@ -49,15 +49,19 @@ ResumeAI accepts a resume and a job description as PDFs, extracts their text, an
 
 ```mermaid
 flowchart LR
-    A[React Client] -- REST/JSON --> B[Express API<br/>server/server.js]
-    B --> C[/api/auth]
-    B --> D[/api/analyze]
-    B --> E[/api/history]
-    B --> F[/api/report]
-    C & D & E --> G[(MongoDB)]
-    D -- extracted text --> H[Groq API]
-    D -- upload --> I[Multer<br/>server/uploads]
-    F -- generates --> J[PDFKit report]
+    A[React Client] --> B[Express API Server]
+
+    B --> C[Auth API]
+    B --> D[Analyze API]
+    B --> E[History API]
+    B --> F[Report API]
+
+    C --> G[MongoDB]
+    D --> H[Gemini API]
+    E --> G
+    F --> I[PDF Report]
+
+    D --> J[Multer Uploads]
 ```
 
 Each route module handles one concern (auth, analysis, history, report), all mounted under `/api` in `server.js`.
